@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -710,10 +709,19 @@
 
     function buildOfferUrl(){
       // Preserve current query string (subid, zone, cost, etc.)
-      const qs = window.location.search;
-      if(!OFFER_URL || OFFER_URL.includes("https://go.themodediary.com/click")) return "";
-      if(!qs) return OFFER_URL;
-      return OFFER_URL + (OFFER_URL.includes("?") ? "&" : "?") + qs.replace(/^\?/, "");
+      const url = OFFER_URL;
+      // If you forgot to set the real URL, don't redirect
+      if(!url || url.includes("CHANGE_ME") || url.includes("example.com")) return "";
+
+      const params = new URLSearchParams(window.location.search);
+      // Safety: if Propeller passes visitor_id but you need external_id for postback, map it
+      if(!params.has("external_id") && params.has("visitor_id")){
+        params.set("external_id", params.get("visitor_id"));
+      }
+
+      const qs = params.toString();
+      if(!qs) return url;
+      return url + (url.includes("?") ? "&" : "?") + qs;
     }
 
     function normalizePhone(raw){
