@@ -703,7 +703,7 @@
   <script>
     // ========== CONFIG ==========
     // Replace this with your tracking / campaign URL
-    const OFFER_URL = "https://rejruy.mcattr.com/click";
+    const OFFER_URL = "https://go.themodediary.com/click";
 
     // ========== HELPERS ==========
     function $(id){ return document.getElementById(id); }
@@ -711,7 +711,7 @@
     function buildOfferUrl(){
       // Preserve current query string (subid, zone, cost, etc.)
       const qs = window.location.search;
-      if(!OFFER_URL || OFFER_URL.includes("https://rejruy.mcattr.com/click")) return "";
+      if(!OFFER_URL || OFFER_URL.includes("https://go.themodediary.com/click")) return "";
       if(!qs) return OFFER_URL;
       return OFFER_URL + (OFFER_URL.includes("?") ? "&" : "?") + qs.replace(/^\?/, "");
     }
